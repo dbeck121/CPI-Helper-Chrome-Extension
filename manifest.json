@@ -133,7 +133,6 @@
         "lib/icons/*",
         "images/*",
         "plugins/settingsPaneResizer-inject.js",
-        "plugins/artifactTransport-inject.js",
         "scripts/snippets-inject.js",
         "docs/LICENSE"
       ],

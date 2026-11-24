@@ -524,41 +524,98 @@
     if (message) showToast(message, "Transport", type);
   }
 
-  function bridgeReady() {
-    listenForResult();
-    if (document.documentElement.getAttribute("data-cpih-artifact-transport") === "ready") return true;
-    if (!document.getElementById("cpiHelper_artifactTransport_bridge")) {
-      const script = document.createElement("script");
-      script.id = "cpiHelper_artifactTransport_bridge";
-      script.src = chrome.runtime.getURL("plugins/artifactTransport-inject.js");
-      document.head.appendChild(script);
-    }
-    return false;
+  // the package view reacts to the same mouse events a click of the user produces, so the plugin works with the page as
+  // it is and needs no script inside the page
+  function press(element) {
+    const box = element.getBoundingClientRect();
+    const at = { bubbles: true, cancelable: true, view: window, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2, button: 0 };
+    element.dispatchEvent(new PointerEvent("pointerdown", { ...at, pointerType: "mouse" }));
+    element.dispatchEvent(new MouseEvent("mousedown", at));
+    element.dispatchEvent(new PointerEvent("pointerup", { ...at, pointerType: "mouse" }));
+    element.dispatchEvent(new MouseEvent("mouseup", at));
+    element.dispatchEvent(new MouseEvent("click", at));
   }
 
-  // the page world answers synchronously while the open event is dispatched. loading and more: try again on the next heartbeat.
-  // registered with the first request, so nothing listens while the plugin is off
-  let listening = false;
-  function listenForResult() {
-    if (listening) return;
-    listening = true;
-    document.addEventListener("cpiHelper_artifactTransport_result", (event) => {
-      if (!pendingRequest) return;
-      switch (event.detail) {
-        case "opened":
-          finishRequest();
-          break;
-        case "not-found":
-          finishRequest(`${pendingRequest.artifactId} is not in the artifact list of this package.`, "warning");
-          break;
-        case "no-transport":
-          finishRequest("The Actions menu of this package has no Transport entry. Transports are switched on in the settings of Cloud Integration.", "warning");
-          break;
-        case "error":
-          finishRequest("The Transport dialog could not be opened, see the browser console for details.", "error");
-          break;
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  async function waitFor(find, timeout = 3000) {
+    for (const started = Date.now(); Date.now() - started < timeout; await wait(200)) {
+      const found = find();
+      if (found) return found;
+    }
+    return null;
+  }
+
+  // the artifact list shows the name of the artifact, the editor url only has its id
+  async function findArtifactName(request) {
+    const workspace = (await getJson("workspace/")).find((entry) => entry.technicalName === request.packageId);
+    if (!workspace) return null;
+    const artifacts = await getJson(`workspace/${workspace.id}/artifacts/`);
+    return artifacts.find((entry) => entry.tooltip === request.artifactId)?.name || null;
+  }
+
+  // selects the artifact in the artifact list and presses Transport in the Actions menu, as a user would.
+  // answers loading (no list yet), more (next rows requested), not-found, no-actions, no-transport or opened
+  async function openSapTransportDialog(name) {
+    const table = document.querySelector('div[id$="--artifactTable"]');
+    const rows = table ? [...table.querySelectorAll("tbody tr.sapMListTblRow")] : [];
+    if (!rows.length) return "loading";
+    const row = rows.find((tr) => tr.querySelector(".sapMObjectIdentifierTitle")?.textContent.trim() === name);
+    if (!row) {
+      // the list shows 100 artifacts at a time, the trigger below it loads the next ones
+      const more = document.querySelector('[id$="--artifactTable-trigger"]');
+      if (more?.offsetParent) {
+        press(more);
+        return "more";
       }
-    });
+      return "not-found";
+    }
+
+    const checkbox = row.querySelector(".sapMListTblSelCol .sapMCb");
+    if (row.getAttribute("aria-selected") === "true") {
+      press(checkbox);
+      await wait(300);
+    }
+    // the Actions button is the one button the selection enables. found that way, because its text depends on the language
+    const disabled = [...document.querySelectorAll("button.sapMBtnDisabled")];
+    press(checkbox);
+    const actions = await waitFor(() => disabled.find((button) => button.isConnected && !button.classList.contains("sapMBtnDisabled")));
+    if (!actions) return "no-actions";
+    press(actions);
+
+    // the Transport entry of the open menu, found by its icon (sap-icon://bus-public-transport) for the same reason
+    const entry = await waitFor(() =>
+      [...document.querySelectorAll(".sapMActionSheetPopover")]
+        .filter((sheet) => sheet.offsetParent)
+        .flatMap((sheet) => [...sheet.querySelectorAll("button")])
+        .find((button) => button.querySelector('[data-sap-ui-icon-content=""]'))
+    );
+    if (!entry) return "no-transport";
+    press(entry);
+    return "opened";
+  }
+
+  // runs in the package tab the fallback opened. loading and more: try again on the next heartbeat
+  async function continueRequest() {
+    pendingRequest.name ??= await findArtifactName(pendingRequest);
+    if (!pendingRequest.name) {
+      finishRequest(`${pendingRequest.artifactId} was not found in this package.`, "warning");
+      return;
+    }
+    switch (await openSapTransportDialog(pendingRequest.name)) {
+      case "opened":
+        finishRequest();
+        break;
+      case "not-found":
+        finishRequest(`"${pendingRequest.name}" is not in the artifact list of this package.`, "warning");
+        break;
+      case "no-actions":
+        finishRequest(`"${pendingRequest.name}" is selected. Choose Actions > Transport to transport it.`, "warning");
+        break;
+      case "no-transport":
+        finishRequest("The Actions menu of this package has no Transport entry. Transports are switched on in the settings of Cloud Integration.", "warning");
+        break;
+    }
   }
 
   const plugin = {
@@ -588,8 +645,12 @@
       }
       // wait until the package view of the requested package is shown
       if (pluginHelper.currentArtifactType !== "Package" || (pendingRequest.packageId && pluginHelper.currentPackageId !== pendingRequest.packageId)) return;
-      if (!bridgeReady()) return;
-      document.dispatchEvent(new CustomEvent("cpiHelper_artifactTransport_open", { detail: pendingRequest.artifactId }));
+      try {
+        await continueRequest();
+      } catch (error) {
+        log.error("artifactTransport: the Transport dialog of SAP could not be opened", error);
+        finishRequest("The Transport dialog could not be opened, see the browser console for details.", "error");
+      }
     },
   };
 
