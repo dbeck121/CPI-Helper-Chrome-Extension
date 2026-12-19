@@ -1,0 +1,433 @@
+.multiIflowManager.ui.modal :focus-visible {
+  outline: 2px solid var(--cpih-link);
+  outline-offset: 1px;
+}
+.multiIflowManager.ui.modal [hidden] {
+  display: none !important;
+}
+.multiIflowManager.ui.modal > .header,
+.multiIflowManager-undeployReview.ui.modal > .header {
+  background: var(--cpih-bg);
+  color: var(--cpih-text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--cpih-border);
+  padding: 1rem 1.25rem;
+}
+.multiIflowManager-version {
+  margin-inline-start: 0.6rem;
+  color: var(--cpih-text-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+/* Keep the action and controls visible as the scope scrolls. */
+.multiIflowManager.ui.modal > .content.multiIflowManager-review:not([hidden]) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+.multiIflowManager-review > h3 {
+  margin: 0;
+}
+.multiIflowManager-review > .multiIflowManager-confirm {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  overscroll-behavior: contain;
+  padding: 0.2rem;
+}
+.multiIflowManager-review > .multiIflowManager-confirm > * {
+  flex: none;
+  margin-block: 0;
+}
+.multiIflowManager-review > .multiIflowManager-confirm > ol {
+  flex-shrink: 1;
+  min-height: min(5rem, 25vh);
+}
+@media (max-height: 540px) {
+  /* One scroll area for short windows so every target is reachable. */
+  .multiIflowManager-review > .multiIflowManager-confirm > ol {
+    flex: none;
+    max-height: none;
+  }
+}
+.multiIflowManager-reviewBar {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.multiIflowManager-news {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--sapWarningBackground, color-mix(in srgb, var(--cpih-warning-border) 13%, var(--cpih-bg)));
+  border-left: 3px solid var(--cpih-warning-border);
+  padding: 0.5rem 1.25rem;
+  color: var(--cpih-text);
+}
+.multiIflowManager-news button {
+  flex-shrink: 0;
+}
+.multiIflowManager-stats {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.multiIflowManager.ui.modal progress {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--cpih-brand);
+}
+.multiIflowManager.ui.modal .multiIflowManager-undeploy {
+  color: var(--sapNegativeTextColor, var(--cpih-negative));
+}
+.multiIflowManager.ui.modal .actions .multiIflowManager-read {
+  margin-left: 0.5rem;
+}
+.multiIflowManager.ui.modal :is(label, input[type='checkbox']) {
+  cursor: pointer;
+}
+.multiIflowManager.ui.modal[hidden] {
+  display: none !important;
+}
+.multiIflowManager-undeployReview.ui.modal {
+  width: min(1200px, 94vw);
+  animation: none;
+}
+.multiIflowManager-undeployReview.ui.modal > .actions .approve {
+  background: var(--sapButton_Reject_Background, var(--cpih-negative));
+  color: var(--sapButton_Reject_TextColor, white);
+}
+.multiIflowManager-confirm li {
+  padding: 0.6rem 0.75rem 0.6rem 0.2rem;
+  border-bottom: 1px solid var(--cpih-border);
+}
+.multiIflowManager-confirm ol {
+  border: 1px solid var(--cpih-border);
+  border-radius: var(--cpih-radius);
+  padding: 0 0 0 2.5rem;
+}
+.multiIflowManager-confirm li:last-child {
+  border-bottom: none;
+}
+.multiIflowManager-scope,
+.multiIflowManager-reviewRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  flex-wrap: wrap;
+}
+.multiIflowManager-scope {
+  padding: 0.75rem;
+  background: var(--cpih-bg-subtle);
+  border-radius: var(--cpih-radius);
+}
+.multiIflowManager-reviewRow > span:first-child {
+  font-weight: 600;
+}
+.multiIflowManager-stamp,
+.multiIflowManager-reviewRow > span:last-child,
+.multiIflowManager-scope span {
+  color: var(--cpih-text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.multiIflowManager-hiddenTag,
+.multiIflowManager-reviewRow[data-tone='warn'] > span:last-child {
+  display: inline-block;
+  color: var(--cpih-text);
+  background: var(--sapWarningBackground, color-mix(in srgb, var(--cpih-warning-border) 13%, var(--cpih-bg)));
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--cpih-radius-small);
+}
+.multiIflowManager-hiddenTag {
+  margin-left: 0.5rem;
+}
+.multiIflowManager td:nth-child(4) strong {
+  display: inline-block;
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.8rem;
+  background: var(--cpih-bg-subtle);
+}
+.multiIflowManager td[data-tone='ok'] strong {
+  background: var(--sapSuccessBackground, var(--cpih-bg-subtle));
+}
+.multiIflowManager td[data-tone='fail'] strong {
+  background: var(--sapErrorBackground, var(--cpih-bg-subtle));
+}
+.multiIflowManager.ui.modal > .content {
+  padding: 1rem 1.25rem 0.75rem;
+  background: var(--cpih-bg);
+  overflow: auto;
+}
+/* Measure wrapped rows before scrolling. An estimated offscreen height can
+   move a different checkbox under the pointer during a long jump. */
+@supports (display: grid) {
+  table.multiIflowManager-long,
+  .multiIflowManager-long thead,
+  .multiIflowManager-long tbody {
+    display: block;
+  }
+  .multiIflowManager-long thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .multiIflowManager-long tr {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1.6fr) minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 0.75fr) minmax(0, 1.15fr);
+  }
+  .multiIflowManager-long tbody tr {
+    contain: layout style;
+    min-height: 4rem;
+  }
+  .multiIflowManager-long :is(th, td) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .multiIflowManager-long thead tr th:nth-child(n) {
+    width: auto;
+    position: static;
+  }
+  .multiIflowManager-long tbody td > * {
+    max-width: 100%;
+  }
+}
+.multiIflowManager.ui.modal > .content:not(.multiIflowManager-review) {
+  display: flex;
+  flex-direction: column;
+}
+.multiIflowManager.ui.modal > .content > :not(.multiIflowManager-scroll) {
+  flex-shrink: 0;
+}
+.multiIflowManager-tenant,
+.multiIflowManager-tools,
+.multiIflowManager-filters,
+.multiIflowManager.ui.modal > .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.multiIflowManager-tenant {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.multiIflowManager-tenant strong {
+  display: block;
+  font-size: 1.05rem;
+}
+.multiIflowManager-tenant span,
+.multiIflowManager small,
+.multiIflowManager td[data-tone='pending'] strong {
+  color: inherit;
+}
+.multiIflowManager .multiIflowManager-confirm strong.multiIflowManager-hiddenTag {
+  display: block;
+  margin: .25rem 0;
+  font-weight: 600;
+}
+.multiIflowManager-feedback {
+  color: var(--cpih-text-muted);
+  font-size: 0.8125rem;
+}
+.multiIflowManager .ui.button,
+.multiIflowManager.ui.modal > .actions > .button {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+}
+.multiIflowManager .ui.button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.multiIflowManager-tools {
+  padding: 0.75rem;
+  background: var(--cpih-bg-subtle);
+  border-radius: var(--cpih-radius);
+}
+.multiIflowManager-filters {
+  margin: 0.875rem 0;
+}
+.multiIflowManager input[type='search'],
+.multiIflowManager select,
+.multiIflowManager-confirm input:not([type='checkbox']) {
+  padding: 0 0.625rem;
+  border-radius: var(--cpih-radius-small);
+  background: var(--cpih-field-bg);
+  color: var(--cpih-text);
+  border: 1px solid var(--cpih-border-strong);
+  height: 2.125rem;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 10rem;
+}
+.multiIflowManager input[type='search'] {
+  flex: 2 1 17rem;
+}
+.multiIflowManager input::placeholder,
+.multiIflowManager-confirm input::placeholder {
+  color: var(--cpih-text-muted);
+}
+.multiIflowManager input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--cpih-brand);
+  vertical-align: middle;
+}
+.multiIflowManager-scroll {
+  overflow-anchor: none;
+  min-height: 7rem;
+  max-height: 48vh;
+  overflow: auto;
+  border: 1px solid var(--cpih-border);
+  border-radius: var(--cpih-radius);
+}
+.multiIflowManager table {
+  position: relative;
+  width: 100%;
+  min-width: 760px;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.multiIflowManager :is(th, td) {
+  padding: 0.6rem 0.75rem;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--cpih-border);
+}
+.multiIflowManager th {
+  position: sticky;
+  top: 0;
+  background: var(--cpih-bg-subtle);
+  font-weight: 600;
+}
+.multiIflowManager th:first-child {
+  width: 3.125rem;
+}
+.multiIflowManager th:nth-child(2) {
+  width: 26%;
+}
+.multiIflowManager th:nth-child(5) {
+  width: 12%;
+}
+.multiIflowManager tr:last-child td {
+  border-bottom: 0;
+}
+.multiIflowManager[aria-busy='false'] tbody tr {
+  cursor: pointer;
+}
+.multiIflowManager tbody tr:focus-within {
+  outline: 2px solid var(--cpih-brand);
+  outline-offset: -2px;
+}
+.multiIflowManager tbody tr:hover {
+  background: var(--cpih-bg-hover);
+}
+.multiIflowManager tr:has(td input:checked) {
+  background: var(--cpih-info-bg);
+}
+.multiIflowManager small {
+  display: block;
+  margin-top: 0.125rem;
+}
+.multiIflowManager [data-tone='ok'] {
+  color: var(--sapPositiveTextColor, var(--cpih-positive));
+}
+.multiIflowManager [data-tone='fail'] {
+  color: var(--sapNegativeTextColor, var(--cpih-negative));
+}
+.multiIflowManager [data-tone='pending'],
+.multiIflowManager [data-tone='stopped'] {
+  color: var(--sapCriticalTextColor, color-mix(in srgb, var(--cpih-orange) 50%, var(--cpih-text)));
+}
+.multiIflowManager.ui.modal > .actions {
+  justify-content: flex-end;
+}
+.multiIflowManager .actions strong {
+  margin-right: auto;
+}
+.multiIflowManager td[data-tone='pending'] strong {
+  color: inherit;
+}
+.multiIflowManager .multiIflowManager-confirm strong.multiIflowManager-hiddenTag {
+  display: block;
+  margin: .25rem 0;
+  font-weight: 600;
+}
+.multiIflowManager-feedback {
+  padding-top: 0.75rem;
+}
+.multiIflowManager-empty {
+  padding: 2rem;
+  text-align: center;
+}
+.multiIflowManager-warnings:not(:empty),
+.multiIflowManager-note:not(:empty) {
+  color: var(--cpih-text);
+  padding: 0.625rem;
+  background: var(--sapWarningBackground, color-mix(in srgb, var(--cpih-warning-border) 13%, var(--cpih-bg)));
+  border-left: 3px solid var(--cpih-warning-border);
+  margin: 0.5rem 0;
+  max-height: 6rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.multiIflowManager-confirm {
+  overflow-wrap: anywhere;
+}
+.multiIflowManager-confirm input:not([type='checkbox']) {
+  display: block;
+  width: 100%;
+  margin: 1rem 0;
+}
+.multiIflowManager-confirm :is(ol, p) {
+  max-height: 30vh;
+  overflow: auto;
+}
+@media (max-width: 960px), (max-height: 730px) {
+  .multiIflowManager.ui.modal > .header,
+  .multiIflowManager.ui.modal > .content {
+    padding: 0.625rem 0.75rem;
+  }
+  .multiIflowManager-tenant {
+    margin-bottom: 0.5rem;
+  }
+  .multiIflowManager-tools {
+    padding: 0.375rem;
+  }
+  .multiIflowManager-filters {
+    margin: 0.5rem 0;
+  }
+  .multiIflowManager table {
+    min-width: 670px;
+  }
+  .multiIflowManager :is(th, td) {
+    padding: 0.45rem 0.5rem;
+  }
+  .multiIflowManager.ui.modal .ui.button,
+  .multiIflowManager.ui.modal > .actions > .button {
+    font-size: 0.8125rem;
+    padding: 0.5rem;
+  }
+  .multiIflowManager td[data-tone='pending'] strong {
+  color: inherit;
+}
+.multiIflowManager .multiIflowManager-confirm strong.multiIflowManager-hiddenTag {
+  display: block;
+  margin: .25rem 0;
+  font-weight: 600;
+}
+.multiIflowManager-feedback {
+    padding-top: 0.375rem;
+  }
+}
