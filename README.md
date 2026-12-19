@@ -58,6 +58,7 @@ It is open source so feel free to check the source code.
 
 ### 4.0.0
 
+- [Plugin] Multi iFlow Manager 0.3.39 by Zefeng Yuan (experimental) saves cross-package groups, checks runtime identity before batch deployment and restores each iFlow's previous log level after Trace.
 - [Info] Warning about look-alikes: other extensions in the stores use the name "CPI Helper" and are not from us. Only install extensions you trust, the source code of the original is open. The warning is at the top of this readme and shown once in the What's new dialog.
 - [Plugin] New Version History plugin: view the version history of an iFlow and revert to an earlier version directly in the editor. Special thanks to [Gregor Schütz](https://github.com/DevGregor)
 - [Plugin] New MPL Table Sorter plugin: sort the Monitor Message Processing table by one or more columns. Special thanks to [Prem Sai Daggolu](https://github.com/premsaidaggolu)

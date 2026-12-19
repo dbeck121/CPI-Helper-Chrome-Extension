@@ -2,9 +2,8 @@
 # Trigger: Pushes to `main` (typically a merged PR from dev).
 # Action:  Reads version from manifest.json, builds the zip with zipFiles.sh
 #          from the pushed commit, then creates/updates the matching
-#          GitHub Release with that zip as an asset. For a new version the same zip is then
-#          published to the Chrome Web Store, Edge Add-ons and Firefox
-#          Add-ons (see the publish-* jobs, secrets are listed there).
+#          GitHub Release with both browser builds. Chrome and Edge share
+#          the service worker build. Firefox uses the event page build.
 
 name: Release on main
 
@@ -21,6 +20,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     outputs:
+      version: ${{ steps.version.outputs.version }}
       is_new: ${{ steps.new_version.outputs.is_new }}
 
     steps:
@@ -28,6 +28,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Extract version from manifest.json
+        id: version
         run: |
           VERSION=$(jq -r '.version' manifest.json)
           if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -35,6 +36,7 @@ jobs:
           else
             CLEAN_VERSION=$(echo "$VERSION" | awk -F. '{print $1"."$2"."$3}')
           fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "CLEAN_VERSION=$CLEAN_VERSION" >> "$GITHUB_ENV"
 
@@ -55,6 +57,7 @@ jobs:
         run: |
           chmod +x ./zipFiles.sh
           ./zipFiles.sh
+          npm run test:extension-packages
           ls -l dist
 
       - name: Build release notes from whatsNewLog.js
@@ -75,13 +78,17 @@ jobs:
           tag_name: "${{ env.CLEAN_VERSION }}"
           name: "${{ env.CLEAN_VERSION }}"
           body_path: release_body.md
-          files: dist/*.zip
+          files: |
+            dist/CPI_Helper_Extension_v${{ env.VERSION }}_chromium.zip
+            dist/CPI_Helper_Extension_v${{ env.VERSION }}_firefox.zip
 
       - name: Keep zip for the store jobs
         uses: actions/upload-artifact@v7
         with:
           name: release-zip
-          path: dist/*.zip
+          path: |
+            dist/CPI_Helper_Extension_v${{ env.VERSION }}_chromium.zip
+            dist/CPI_Helper_Extension_v${{ env.VERSION }}_firefox.zip
           if-no-files-found: error
           retention-days: 7
 
@@ -104,7 +111,7 @@ jobs:
       - name: Publish to Chrome Web Store
         uses: mnao305/chrome-extension-upload@v7.0.0
         with:
-          file-path: ${{ github.workspace }}/dist/CPI_Helper_Extension_v*.zip
+          file-path: ${{ github.workspace }}/dist/CPI_Helper_Extension_v${{ needs.release.outputs.version }}_chromium.zip
           extension-id: epoggeaemnkacpinjfgccbjakglngkpb
           publisher-id: ${{ secrets.CHROME_PUBLISHER_ID }}
           client-id: ${{ secrets.CHROME_CLIENT_ID }}
@@ -126,7 +133,7 @@ jobs:
         uses: wdzeng/edge-addon@v2.1.1
         with:
           product-id: ${{ secrets.EDGE_PRODUCT_ID }}
-          zip-path: dist/CPI_Helper_Extension_v*.zip
+          zip-path: dist/CPI_Helper_Extension_v${{ needs.release.outputs.version }}_chromium.zip
           client-id: ${{ secrets.EDGE_CLIENT_ID }}
           api-key: ${{ secrets.EDGE_API_KEY }}
 
@@ -145,6 +152,6 @@ jobs:
         uses: wdzeng/firefox-addon@v1.2.1
         with:
           addon-guid: cpi_helper@dbeck121
-          xpi-path: dist/CPI_Helper_Extension_v*.zip
+          xpi-path: dist/CPI_Helper_Extension_v${{ needs.release.outputs.version }}_firefox.zip
           jwt-issuer: ${{ secrets.FIREFOX_JWT_ISSUER }}
           jwt-secret: ${{ secrets.FIREFOX_JWT_SECRET }}

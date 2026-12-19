@@ -18,6 +18,9 @@
     "https://*.platform.sapcloud.cn/shell"
   ],
   "permissions": ["storage"],
+  "background": {
+    "service_worker": "plugins/multiIflowManager/worker.js"
+  },
   "content_scripts": [
     {
       "matches": ["https://*.hana.ondemand.com/*", "https://*.platform.sapcloud.cn/*"],
@@ -84,6 +87,7 @@
         "/plugins/cpiExplorer.js",
         "/plugins/mplSorter.js",
         "/plugins/enhancedPackageView.js",
+        "/plugins/multiIflowManager.js",
         "/plugins/xmlToXsd.js",
         "/scripts/ui.js",
         "/scripts/logs.js",
@@ -105,7 +109,8 @@
         "/css/ui.css",
         "/css/contentScript.css",
         "/css/darkoverwrite.css",
-        "/css/plugin.css"
+        "/css/plugin.css",
+        "/plugins/multiIflowManager.css"
       ],
       "run_at": "document_idle"
     }
