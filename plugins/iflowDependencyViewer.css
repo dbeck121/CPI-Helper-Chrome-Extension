@@ -1,0 +1,623 @@
+.ui.modal.iflowDependencyViewer {
+  top: 3vh;
+  width: min(1500px, 96vw);
+  height: min(920px, 94vh);
+  max-height: 94vh;
+  color: var(--cpih-text);
+  background: var(--cpih-bg);
+  font-size: 14px;
+  overflow: hidden;
+  --dep-muted: var(--cpih-text-muted);
+  --dep-teal: color-mix(in srgb, var(--cpih-teal) 48%, var(--cpih-text));
+  --dep-purple: color-mix(in srgb, var(--cpih-violet) 52%, var(--cpih-text));
+  --dep-warn: color-mix(in srgb, var(--cpih-warning-border) 55%, var(--cpih-text));
+}
+.ui.modal.iflowDependencyViewer:not(:has(.iflowDependencyViewer-shell)) {
+  height: auto;
+  width: min(840px, 94vw);
+  top: 10vh;
+  max-height: 80vh;
+}
+.iflowDependencyViewer * {
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.iflowDependencyViewer [hidden] {
+  display: none !important;
+}
+.ui.modal.iflowDependencyViewer > .header {
+  padding: 12px 18px !important;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--cpih-bg) !important;
+  color: var(--cpih-text) !important;
+  border-bottom: 1px solid var(--cpih-border);
+}
+.iflowDependencyViewer .iflowDependencyViewer-tenant {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--dep-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.iflowDependencyViewer button,
+.iflowDependencyViewer .iflowDependencyViewer-field,
+.iflowDependencyViewer .iflowDependencyViewer-jump {
+  font: inherit;
+  font-weight: 600;
+  color: var(--cpih-btn-text);
+  background: var(--cpih-btn-bg);
+  border: 1px solid var(--cpih-btn-border);
+  border-radius: 7px;
+  padding: 6px 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  text-decoration: none;
+}
+.iflowDependencyViewer button:hover,
+.iflowDependencyViewer .iflowDependencyViewer-jump:hover {
+  background: var(--cpih-btn-hover);
+}
+.iflowDependencyViewer .iflowDependencyViewer-primary {
+  background: var(--cpih-brand);
+  color: var(--cpih-brand-text);
+  border-color: transparent;
+}
+.iflowDependencyViewer .iflowDependencyViewer-primary:hover {
+  background: var(--cpih-brand-hover);
+}
+.iflowDependencyViewer .iflowDependencyViewer-field {
+  font-weight: 400;
+  color: var(--cpih-text);
+  background: var(--cpih-field-bg);
+  border-color: var(--cpih-border-strong);
+  font-size: 13px;
+  min-height: 34px;
+  padding: 5px 9px;
+  max-width: 100%;
+}
+.iflowDependencyViewer input.iflowDependencyViewer-field {
+  cursor: text;
+  flex: 1;
+}
+.iflowDependencyViewer input.iflowDependencyViewer-field::placeholder {
+  color: var(--dep-muted);
+  opacity: 1;
+}
+.iflowDependencyViewer :focus-visible {
+  outline: 2px solid var(--cpih-focus);
+  outline-offset: -3px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-status {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  color: var(--dep-muted);
+  font-size: 13px;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--cpih-border);
+  background: var(--cpih-bg-subtle);
+}
+.iflowDependencyViewer .iflowDependencyViewer-status[data-tone='warning'] {
+  color: var(--cpih-text);
+  background: color-mix(in srgb, var(--cpih-warning-border) 12%, var(--cpih-bg));
+  border-left: 4px solid var(--cpih-warning-border);
+}
+.iflowDependencyViewer .iflowDependencyViewer-status[data-tone='warning'] button {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-meter {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--cpih-brand);
+  flex: none;
+}
+.iflowDependencyViewer .iflowDependencyViewer-main {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+.iflowDependencyViewer .iflowDependencyViewer-intro {
+  padding: 26px 32px;
+  line-height: 1.6;
+}
+.iflowDependencyViewer .iflowDependencyViewer-intro > strong {
+  font-size: 21px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-shell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(236px, 22vw, 318px) minmax(0, 1fr);
+}
+.iflowDependencyViewer .iflowDependencyViewer-side,
+.iflowDependencyViewer .iflowDependencyViewer-detail {
+  display: flex;
+  flex-flow: column;
+  min-height: 0;
+  overflow: auto;
+}
+.iflowDependencyViewer .iflowDependencyViewer-side {
+  background: var(--cpih-bg-subtle);
+  border-right: 1px solid var(--cpih-border);
+  padding: 12px;
+  gap: 10px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-side > * {
+  flex: none !important;
+}
+.iflowDependencyViewer .iflowDependencyViewer-side > .iflowDependencyViewer-catalog {
+  flex: 1 1 auto !important;
+  min-height: 100px;
+  overflow: auto;
+}
+.iflowDependencyViewer .iflowDependencyViewer-entry,
+.iflowDependencyViewer .iflowDependencyViewer-node {
+  color: var(--cpih-text);
+  background: var(--cpih-bg);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 5px;
+  padding: 11px 12px;
+  border: 1px solid var(--cpih-border);
+  width: 100%;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-entry:hover,
+.iflowDependencyViewer .iflowDependencyViewer-node:hover {
+  border-color: var(--cpih-link);
+  background: var(--cpih-bg-hover);
+}
+.iflowDependencyViewer .iflowDependencyViewer-entry[aria-pressed='true'],
+.iflowDependencyViewer .iflowDependencyViewer-node[aria-pressed='true'] {
+  border-color: var(--cpih-info-border);
+  background: var(--cpih-info-bg);
+  box-shadow: inset 3px 0 var(--cpih-info-border);
+}
+.iflowDependencyViewer .iflowDependencyViewer-nodeName,
+.iflowDependencyViewer .iflowDependencyViewer-package {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.iflowDependencyViewer .iflowDependencyViewer-muted,
+.iflowDependencyViewer .iflowDependencyViewer-package,
+.iflowDependencyViewer .iflowDependencyViewer-meta {
+  color: var(--dep-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.iflowDependencyViewer .iflowDependencyViewer-headline,
+.iflowDependencyViewer .iflowDependencyViewer-meta,
+.iflowDependencyViewer .iflowDependencyViewer-summary,
+.iflowDependencyViewer .iflowDependencyViewer-badges,
+.iflowDependencyViewer .iflowDependencyViewer-toolbar,
+.iflowDependencyViewer .iflowDependencyViewer-users,
+.iflowDependencyViewer .iflowDependencyViewer-legend,
+.iflowDependencyViewer .iflowDependencyViewer-tabs,
+.iflowDependencyViewer .iflowDependencyViewer-relation,
+.iflowDependencyViewer .iflowDependencyViewer-evidence {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: none;
+}
+.iflowDependencyViewer .iflowDependencyViewer-identity {
+  padding: 16px 20px 6px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-title {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.iflowDependencyViewer .iflowDependencyViewer-jump,
+.iflowDependencyViewer .iflowDependencyViewer-count + button,
+.iflowDependencyViewer .iflowDependencyViewer-pan {
+  margin-left: auto;
+}
+.iflowDependencyViewer .iflowDependencyViewer-meta {
+  margin-top: 7px;
+  gap: 6px 14px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-badge,
+.iflowDependencyViewer .iflowDependencyViewer-tag {
+  display: inline-block;
+  line-height: 1.35;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cpih-text);
+  background: var(--cpih-bg-subtle);
+  border: 1px solid var(--cpih-border);
+}
+.iflowDependencyViewer .iflowDependencyViewer-badge[data-tone='good'] {
+  color: color-mix(in srgb, var(--cpih-success-border) 46%, var(--cpih-text));
+  background: color-mix(in srgb, var(--cpih-success-border) 11%, var(--cpih-bg));
+  border-color: transparent;
+}
+.iflowDependencyViewer .iflowDependencyViewer-badge[data-tone='bad'] {
+  color: var(--cpih-text);
+  background: color-mix(in srgb, var(--cpih-error-border) 10%, var(--cpih-bg));
+  border-color: var(--cpih-error-border);
+}
+.iflowDependencyViewer .iflowDependencyViewer-tag[data-kind='ProcessDirect'] {
+  color: var(--cpih-link);
+  background: var(--cpih-info-bg);
+  border-color: transparent;
+}
+.iflowDependencyViewer .iflowDependencyViewer-tag[data-kind='JMS'] {
+  color: var(--dep-teal);
+  background: color-mix(in srgb, var(--cpih-teal) 10%, var(--cpih-bg));
+  border: 1px dashed var(--dep-teal);
+}
+.iflowDependencyViewer .iflowDependencyViewer-tag[data-kind='Script Collection'] {
+  color: var(--dep-purple);
+  background: color-mix(in srgb, var(--cpih-violet) 10%, var(--cpih-bg));
+  border-color: transparent;
+}
+.iflowDependencyViewer .iflowDependencyViewer-tabs {
+  padding: 0 16px;
+  border-bottom: 1px solid var(--cpih-border);
+  gap: 0 8px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-tab {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--dep-muted);
+  padding: 10px 8px;
+  background: none;
+}
+.iflowDependencyViewer .iflowDependencyViewer-tab[aria-pressed='true'] {
+  color: var(--cpih-link);
+  border-color: var(--cpih-link);
+}
+.iflowDependencyViewer .iflowDependencyViewer-detail > .iflowDependencyViewer-toolbar {
+  padding: 10px 20px 6px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-body {
+  padding: 4px 20px 20px;
+  overflow: auto;
+  min-height: 130px;
+  flex: 1;
+}
+.iflowDependencyViewer .iflowDependencyViewer-pan {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+.iflowDependencyViewer .iflowDependencyViewer-pan button:hover {
+  color: var(--cpih-text);
+  background: var(--cpih-info-bg);
+}
+.iflowDependencyViewer .iflowDependencyViewer-legend {
+  gap: 6px 10px;
+  padding: 3px 0 10px;
+  font-size: 12px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-viewport {
+  max-height: min(42vh, 440px);
+  overflow: auto;
+  min-height: 228px;
+  border-radius: 8px;
+  border: 1px solid var(--cpih-border);
+  background:
+    radial-gradient(circle at center, var(--cpih-border) 0.85px, transparent 1px) 0 0 / 16px 16px,
+    var(--cpih-bg-subtle);
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--dep-muted) var(--cpih-bg-subtle);
+}
+.iflowDependencyViewer .iflowDependencyViewer-canvas {
+  position: relative;
+  margin: auto;
+}
+.iflowDependencyViewer .iflowDependencyViewer-canvas svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.iflowDependencyViewer .iflowDependencyViewer-node {
+  position: absolute;
+  width: var(--dep-card-width, 196px);
+  height: 98px;
+  box-shadow: 0 2px 6px #152d4414;
+  gap: 4px;
+  padding: 8px 11px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-column {
+  position: absolute;
+  top: 12px;
+  width: var(--dep-card-width, 196px);
+  letter-spacing: 0.03em;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--dep-muted);
+}
+.iflowDependencyViewer .iflowDependencyViewer-summary {
+  justify-content: space-between;
+  padding: 14px 0 6px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-item {
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--cpih-border);
+}
+.iflowDependencyViewer .iflowDependencyViewer-users,
+.iflowDependencyViewer .iflowDependencyViewer-evidence {
+  margin-top: 6px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-name,
+.iflowDependencyViewer .iflowDependencyViewer-warn,
+.iflowDependencyViewer .iflowDependencyViewer-cycle {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--cpih-link);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+.iflowDependencyViewer button.iflowDependencyViewer-name:hover,
+.iflowDependencyViewer button.iflowDependencyViewer-warn:hover,
+.iflowDependencyViewer button.iflowDependencyViewer-cycle:hover {
+  text-decoration: underline;
+  background: none;
+}
+.iflowDependencyViewer .iflowDependencyViewer-warn,
+.iflowDependencyViewer .iflowDependencyViewer-cycle {
+  color: var(--dep-warn);
+  font-size: 12px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-address,
+.iflowDependencyViewer .iflowDependencyViewer-meta code {
+  font: 12px var(--cpih-mono);
+  color: var(--cpih-text);
+}
+.iflowDependencyViewer .iflowDependencyViewer-empty {
+  margin: 12px;
+  text-align: center;
+  color: var(--dep-muted);
+}
+@media (max-width: 760px) {
+  .iflowDependencyViewer .iflowDependencyViewer-shell {
+    display: flex;
+    flex-direction: column;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 7px;
+    flex: none;
+    border-right: none;
+    border-bottom: 1px solid var(--cpih-border);
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-side > .iflowDependencyViewer-toolbar {
+    display: none;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-side > .iflowDependencyViewer-catalog {
+    grid-column: 1/-1;
+    min-height: 0;
+    max-height: 78px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-entry {
+    padding: 5px 10px;
+    gap: 1px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-detail {
+    flex: 1;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-identity,
+  .iflowDependencyViewer .iflowDependencyViewer-detail > .iflowDependencyViewer-toolbar,
+  .iflowDependencyViewer .iflowDependencyViewer-body {
+    padding: 6px 9px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-tabs {
+    padding: 0 6px;
+    gap: 3px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-tab {
+    font-size: 12px;
+    padding: 7px 4px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-title {
+    font-size: 16px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-tenant {
+    display: none;
+  }
+  .ui.modal.iflowDependencyViewer > .header {
+    gap: 6px;
+    padding: 8px !important;
+  }
+  .ui.modal.iflowDependencyViewer > .header > strong {
+    margin-right: auto;
+  }
+}
+@media (max-height: 570px) {
+  .iflowDependencyViewer .iflowDependencyViewer-shell {
+    min-height: 510px;
+  }
+}
+.iflowDependencyViewer .iflowDependencyViewer-toggle {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 13px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-toggle input {
+  accent-color: var(--cpih-brand);
+}
+.iflowDependencyViewer .iflowDependencyViewer-canvas path[stroke]:hover {
+  stroke-width: 4px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-meta code {
+  user-select: all;
+}
+.iflowDependencyViewer .iflowDependencyViewer-users > button {
+  max-width: 100%;
+}
+.iflowDependencyViewer .iflowDependencyViewer-viewport,
+.iflowDependencyViewer .iflowDependencyViewer-catalog,
+.iflowDependencyViewer .iflowDependencyViewer-body {
+  overscroll-behavior: contain;
+}
+
+.iflowDependencyViewer .iflowDependencyViewer-intro input {
+  width: 100%;
+}
+.iflowDependencyViewer .iflowDependencyViewer-choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-headline .iflowDependencyViewer-jump {
+  white-space: nowrap;
+}
+.iflowDependencyViewer .iflowDependencyViewer-node .iflowDependencyViewer-badges {
+  gap: 4px;
+}
+@media (max-width: 760px) {
+  .iflowDependencyViewer .iflowDependencyViewer-body {
+    flex: none;
+    overflow: visible;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-legend {
+    gap: 5px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-legend > small {
+    order: 1;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-pan button {
+    padding: 4px 6px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-status {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-headline .iflowDependencyViewer-jump {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-headline {
+    gap: 6px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-field {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-toolbar {
+    gap: 5px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-viewport {
+    min-height: 180px;
+    max-height: 38vh;
+  }
+}
+
+.iflowDependencyViewer .iflowDependencyViewer-impactSummary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 6px 0 12px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  background: var(--cpih-bg-subtle);
+  border: 1px solid var(--cpih-border);
+  border-radius: 8px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-metric > strong {
+  font-size: 21px;
+  color: var(--cpih-text);
+  font-variant-numeric: tabular-nums;
+}
+.iflowDependencyViewer .iflowDependencyViewer-metric:first-child {
+  background: var(--cpih-info-bg);
+  border-color: transparent;
+}
+.iflowDependencyViewer .iflowDependencyViewer-metric:first-child > strong {
+  color: var(--cpih-link);
+}
+.iflowDependencyViewer .iflowDependencyViewer-route,
+.iflowDependencyViewer .iflowDependencyViewer-disclosure[open] > .iflowDependencyViewer-item {
+  border-left: 3px solid var(--cpih-info-border);
+  padding: 0 12px;
+  margin: 9px 0 2px;
+  background: var(--cpih-bg-subtle);
+}
+.iflowDependencyViewer .iflowDependencyViewer-route > .iflowDependencyViewer-item:last-child {
+  border-bottom: 0;
+}
+.iflowDependencyViewer .iflowDependencyViewer-disclosure > summary {
+  cursor: pointer;
+  color: var(--cpih-link);
+  font-weight: 600;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.iflowDependencyViewer .iflowDependencyViewer-users input {
+  max-width: 320px;
+}
+@media (max-width: 900px) {
+  .iflowDependencyViewer .iflowDependencyViewer-impactSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-metric {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 500px) {
+  .iflowDependencyViewer .iflowDependencyViewer-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .iflowDependencyViewer .iflowDependencyViewer-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+.iflowDependencyViewer .iflowDependencyViewer-pagination {
+  position: sticky;
+  top: -4px;
+  z-index: 1;
+  background: var(--cpih-bg);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--cpih-border);
+  font-variant-numeric: tabular-nums;
+}
+.iflowDependencyViewer .iflowDependencyViewer-pageNumber {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.iflowDependencyViewer .iflowDependencyViewer-pageNumber input.iflowDependencyViewer-field {
+  flex: none;
+  width: 9ch;
+  padding-inline: 5px;
+}
+.iflowDependencyViewer .iflowDependencyViewer-pagination button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .iflowDependencyViewer .iflowDependencyViewer-pagination {
+    position: static;
+  }
+}

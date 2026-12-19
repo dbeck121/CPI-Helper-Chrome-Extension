@@ -3,6 +3,9 @@
   "private": true,
   "description": "Development tooling only, not part of the extension zip",
   "scripts": {
+    "test:iflow-dependency-viewer": "node tests/iflow-dependency-viewer/graph.mjs && node tests/iflow-dependency-viewer/check.mjs",
+    "build:iflow-dependency-viewer": "node tests/iflow-dependency-viewer/package.mjs",
+    "test:iflow-dependency-viewer:live": "node tests/iflow-dependency-viewer/live.mjs",
     "test": "node tests/formatter.test.js && node tests/xml-to-xsd.test.js && node tests/inline-trace-custom-step-ids.js && node tests/manifest-matching.test.js && node tests/global-toolbar.test.js && node tests/snippet-clipboard.test.js && node tests/pr-check.test.mjs",
     "e2e:browser": "node tests/e2e/browser.mjs",
     "e2e": "playwright test --config tests/e2e/playwright.config.mjs",

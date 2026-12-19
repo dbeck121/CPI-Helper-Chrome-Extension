@@ -58,6 +58,7 @@ It is open source so feel free to check the source code.
 
 ### 4.0.0
 
+- [Plugin] iFlow Dependency Viewer 0.4.13 by Zefeng Yuan maps ProcessDirect calls, JMS queues and Script Collections across packages. Trace callers and destinations across multiple levels, inspect cycles and review unresolved targets and incomplete scans. Resume interrupted design reads without repeating completed work. The map fits nearby columns to the available width. Back returns to your filtered review after a retry. Clear the result search to reveal remaining errors. Inspect read errors groups failures by cause. Retry one temporary error directly from its row without changing the selected iFlow. A sign-in redirect or rate limit stops further reads and removes retry advice. Close SAP News before opening the viewer to keep keyboard focus in the panel.
 - [Info] Warning about look-alikes: other extensions in the stores use the name "CPI Helper" and are not from us. Only install extensions you trust, the source code of the original is open. The warning is at the top of this readme and shown once in the What's new dialog.
 - [Plugin] New Version History plugin: view the version history of an iFlow and revert to an earlier version directly in the editor. Special thanks to [Gregor Schütz](https://github.com/DevGregor)
 - [Plugin] New MPL Table Sorter plugin: sort the Monitor Message Processing table by one or more columns. Special thanks to [Prem Sai Daggolu](https://github.com/premsaidaggolu)
