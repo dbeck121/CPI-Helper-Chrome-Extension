@@ -84,6 +84,7 @@
         "/plugins/cpiExplorer.js",
         "/plugins/mplSorter.js",
         "/plugins/enhancedPackageView.js",
+        "/plugins/iflowLayoutStudio.js",
         "/plugins/xmlToXsd.js",
         "/scripts/ui.js",
         "/scripts/logs.js",
@@ -105,7 +106,8 @@
         "/css/ui.css",
         "/css/contentScript.css",
         "/css/darkoverwrite.css",
-        "/css/plugin.css"
+        "/css/plugin.css",
+        "/plugins/iflowLayoutStudio.css"
       ],
       "run_at": "document_idle"
     }
@@ -133,7 +135,8 @@
         "images/*",
         "plugins/settingsPaneResizer-inject.js",
         "scripts/snippets-inject.js",
-        "docs/LICENSE"
+        "docs/LICENSE",
+        "plugins/iflowLayoutStudio-inject.js"
       ],
       "matches": [
         "https://*.hana.ondemand.com/*",
