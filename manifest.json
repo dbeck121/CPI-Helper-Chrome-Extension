@@ -85,6 +85,7 @@
         "/plugins/mplSorter.js",
         "/plugins/enhancedPackageView.js",
         "/plugins/xmlToXsd.js",
+        "/plugins/iflowDependencyViewer.js",
         "/scripts/ui.js",
         "/scripts/logs.js",
         "/whatsNew/whatsNewLog.js",
@@ -105,7 +106,8 @@
         "/css/ui.css",
         "/css/contentScript.css",
         "/css/darkoverwrite.css",
-        "/css/plugin.css"
+        "/css/plugin.css",
+        "/plugins/iflowDependencyViewer.css"
       ],
       "run_at": "document_idle"
     }
