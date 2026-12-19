@@ -1,5 +1,6 @@
 // template = - [header :your header as HTML] [description": "description goes here as HTML] ,... //multiple
 const whats_new_log = `
+- [Plugin] iFlow Diff Viewer 0.5.11 by Zefeng Yuan compares the deployed iFlow with its saved design, even when version labels match. See where Configure differs from runtime, even with identical source files. Masked, missing and structured values are flagged separately. Runtime copies are listed separately from missing source files. Compare two designs or ZIPs with different model paths side by side. Configuration matches independent inputs by ID and shows timers and routing expressions. Original files and revision records remain available. Close SAP News before opening the viewer to keep keyboard focus in the panel.
 - [Info] Warning about look-alikes: other extensions in the stores use the name "CPI Helper" and are not from us. Only install extensions you trust, the source code of the original is open.
 - [Plugin] New Version History plugin: view the version history of an iFlow and revert to an earlier version directly in the editor. Special thanks to Gregor Schütz.
 - [Plugin] New MPL Table Sorter plugin: sort the Monitor Message Processing table by one or more columns. Special thanks to Prem Sai Daggolu.

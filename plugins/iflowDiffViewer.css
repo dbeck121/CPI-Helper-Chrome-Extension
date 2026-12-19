@@ -1,0 +1,794 @@
+.ui.modal.iflowDiffViewer {
+  width: min(1460px, 96vw);
+  top: 3vh;
+  max-height: 94vh;
+  overflow: hidden;
+  color: var(--cpih-text);
+  background: var(--cpih-bg);
+  font-size: 14px;
+}
+.ui.modal.iflowDiffViewer.iflowDiffViewer-reviewing {
+  height: 94vh;
+}
+.iflowDiffViewer * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.iflowDiffViewer [hidden] {
+  display: none !important;
+}
+.iflowDiffViewer > .header,
+.iflowDiffViewer .iflowDiffViewer-row,
+.iflowDiffViewer .iflowDiffViewer-info,
+.iflowDiffViewer .iflowDiffViewer-bar,
+.iflowDiffViewer .iflowDiffViewer-title,
+.iflowDiffViewer .iflowDiffViewer-tools,
+.iflowDiffViewer .iflowDiffViewer-paging {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ui.modal.iflowDiffViewer > .header {
+  padding: 10px 18px;
+  color: var(--cpih-text) !important;
+  background: var(--cpih-bg) !important;
+  border-bottom: 1px solid var(--cpih-border);
+}
+.ui.modal.iflowDiffViewer > .header::before {
+  color: var(--cpih-text-muted);
+}
+.iflowDiffViewer .iflowDiffViewer-tenant,
+.iflowDiffViewer .iflowDiffViewer-position,
+.iflowDiffViewer .iflowDiffViewer-help,
+.iflowDiffViewer .iflowDiffViewer-status,
+.iflowDiffViewer small {
+  font-size: 12px;
+  color: var(--cpih-text-muted);
+  font-weight: 400;
+}
+.iflowDiffViewer .iflowDiffViewer-tenant,
+.iflowDiffViewer .iflowDiffViewer-status,
+.iflowDiffViewer .iflowDiffViewer-title strong,
+.iflowDiffViewer .iflowDiffViewer-help {
+  flex: 1;
+}
+.iflowDiffViewer .iflowDiffViewer-tenant,
+.iflowDiffViewer .iflowDiffViewer-title strong,
+.iflowDiffViewer .iflowDiffViewer-columns strong,
+.iflowDiffViewer .iflowDiffViewer-info .iflowDiffViewer-help {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iflowDiffViewer input,
+.iflowDiffViewer select,
+.iflowDiffViewer button {
+  color: var(--cpih-text);
+  background: var(--cpih-field-bg);
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--cpih-btn-border);
+  border-radius: 7px;
+  padding: 5px 9px;
+  height: 33px;
+}
+.iflowDiffViewer button {
+  cursor: pointer;
+  color: var(--cpih-btn-text);
+  font-weight: 600;
+  background: var(--cpih-btn-bg);
+  white-space: nowrap;
+}
+.iflowDiffViewer button:hover {
+  background: var(--cpih-btn-hover);
+}
+.iflowDiffViewer button.iflowDiffViewer-primary {
+  background: var(--cpih-brand);
+  color: var(--cpih-brand-text);
+  border-color: transparent;
+  padding-inline: 20px;
+}
+.iflowDiffViewer button.iflowDiffViewer-primary:hover {
+  background: var(--cpih-brand-hover);
+}
+.iflowDiffViewer :disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.iflowDiffViewer :focus-visible {
+  outline: 2px solid var(--cpih-focus);
+  outline-offset: -2px;
+}
+.iflowDiffViewer .iflowDiffViewer-sources,
+.iflowDiffViewer .iflowDiffViewer-columns,
+.iflowDiffViewer .iflowDiffViewer-line {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.iflowDiffViewer .iflowDiffViewer-sources {
+  gap: 14px;
+  padding: 10px 18px 0;
+}
+.iflowDiffViewer .iflowDiffViewer-source {
+  border: 1px solid var(--cpih-border);
+  border-radius: 10px;
+  margin: 0;
+  padding: 6px 12px 7px;
+  background: var(--cpih-bg-subtle);
+}
+.iflowDiffViewer legend,
+.iflowDiffViewer .iflowDiffViewer-kicker {
+  font-weight: 700;
+  color: var(--cpih-link);
+  font-size: 12px;
+  padding: 0 5px;
+}
+.iflowDiffViewer .iflowDiffViewer-row + .iflowDiffViewer-row {
+  margin-top: 6px;
+}
+.iflowDiffViewer .iflowDiffViewer-row > * {
+  flex: 1;
+}
+.iflowDiffViewer .iflowDiffViewer-row {
+  align-items: end;
+}
+.iflowDiffViewer .iflowDiffViewer-row .iflowDiffViewer-field {
+  display: grid;
+  gap: 4px;
+  flex: 0 1 152px;
+  color: var(--cpih-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.iflowDiffViewer .iflowDiffViewer-row .iflowDiffViewer-wide {
+  flex: 1 1 230px;
+}
+.iflowDiffViewer .iflowDiffViewer-field select,
+.iflowDiffViewer .iflowDiffViewer-field input {
+  font-weight: 400;
+  width: 100%;
+}
+.iflowDiffViewer .iflowDiffViewer-row button {
+  flex: 0 0 auto;
+}
+.iflowDiffViewer .iflowDiffViewer-find,
+.iflowDiffViewer .iflowDiffViewer-drop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.iflowDiffViewer .iflowDiffViewer-drop {
+  justify-content: center;
+  margin: 12px 18px 0;
+  padding: 12px;
+  background: var(--cpih-info-bg);
+  border: 1px dashed var(--cpih-brand);
+  border-radius: 9px;
+  color: var(--cpih-text);
+  font-size: 13px;
+}
+.iflowDiffViewer .iflowDiffViewer-modes {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.1fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px 2px;
+}
+.iflowDiffViewer .iflowDiffViewer-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--cpih-text);
+  text-align: left;
+  padding: 10px 14px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.35;
+  border-color: var(--cpih-border);
+}
+.iflowDiffViewer .iflowDiffViewer-mode[aria-pressed='true'] {
+  color: var(--cpih-link);
+  border-color: var(--cpih-brand);
+  background: var(--cpih-info-bg);
+  box-shadow: inset 0 -2px var(--cpih-brand);
+}
+.iflowDiffViewer .iflowDiffViewer-status {
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.iflowDiffViewer[aria-busy] .iflowDiffViewer-status::before {
+  content: '';
+  display: inline-block;
+  margin-right: 8px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--cpih-border);
+  border-top-color: var(--cpih-brand);
+  border-radius: 50%;
+  animation: iflowDiffViewer-rotate 0.8s linear infinite;
+}
+@keyframes iflowDiffViewer-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iflowDiffViewer[aria-busy] .iflowDiffViewer-status::before {
+    animation: none;
+  }
+}
+.iflowDiffViewer .iflowDiffViewer-info {
+  margin-top: 4px;
+  min-height: 18px;
+}
+.iflowDiffViewer .iflowDiffViewer-info button {
+  height: 21px;
+  padding: 0 6px;
+}
+.iflowDiffViewer .iflowDiffViewer-bar {
+  padding: 8px 18px;
+  flex-wrap: wrap;
+  background: var(--cpih-bg);
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.iflowDiffViewer .iflowDiffViewer-status {
+  flex-basis: min(240px, 100%);
+}
+.iflowDiffViewer .iflowDiffViewer-result,
+.iflowDiffViewer .iflowDiffViewer-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.iflowDiffViewer .iflowDiffViewer-result:empty {
+  display: none;
+}
+.iflowDiffViewer .iflowDiffViewer-tools {
+  padding: 9px 18px;
+  background: var(--cpih-bg-subtle);
+  border-block: 1px solid var(--cpih-border);
+  flex-wrap: wrap;
+}
+.iflowDiffViewer .iflowDiffViewer-summary {
+  margin-right: auto;
+}
+.iflowDiffViewer .iflowDiffViewer-secondary {
+  border-color: transparent;
+  background: transparent;
+}
+.iflowDiffViewer .iflowDiffViewer-secondary[aria-pressed='true'] {
+  border-color: var(--cpih-brand);
+}
+.ui.modal.iflowDiffViewer {
+  overflow: auto;
+}
+.iflowDiffViewer .iflowDiffViewer-result:not(:empty) {
+  min-height: 360px;
+}
+.iflowDiffViewer .iflowDiffViewer-history {
+  flex: none;
+  padding: 0 18px;
+}
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-sources {
+  grid-template-columns: 1fr;
+}
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-source:last-child,
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-source legend,
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-row:first-of-type > label:first-child,
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-row > label:not(.iflowDiffViewer-wide) {
+  display: none;
+}
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-source {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  padding: 10px 12px;
+}
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-info,
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-find {
+  grid-column: 1/-1;
+}
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-info:not(:has(.iflowDiffViewer-warning)) {
+  display: none;
+}
+.iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-row + .iflowDiffViewer-row {
+  margin-top: 0;
+}
+.iflowDiffViewer .iflowDiffViewer-history-tools,
+.iflowDiffViewer .iflowDiffViewer-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.iflowDiffViewer .iflowDiffViewer-history-tools {
+  padding-block: 12px 8px;
+}
+.iflowDiffViewer .iflowDiffViewer-history-tools strong {
+  margin-right: auto;
+}
+.iflowDiffViewer .iflowDiffViewer-history-tools input {
+  width: min(265px, 100%);
+}
+.iflowDiffViewer .iflowDiffViewer-quick-btn,
+.iflowDiffViewer .iflowDiffViewer-note button {
+  font-size: 12px;
+  height: 27px;
+  padding-inline: 7px;
+}
+.iflowDiffViewer .iflowDiffViewer-note button,
+.iflowDiffViewer .iflowDiffViewer-empty button {
+  margin-inline-start: 10px;
+}
+.iflowDiffViewer .iflowDiffViewer-quick-btn[aria-pressed='true'] {
+  border-color: var(--cpih-brand);
+  background: var(--cpih-info-bg);
+}
+.iflowDiffViewer .iflowDiffViewer-entries {
+  max-height: min(35vh, 350px);
+  overflow: auto;
+  border: 1px solid var(--cpih-border);
+  border-radius: 9px;
+}
+.iflowDiffViewer .iflowDiffViewer-entries[inert] {
+  opacity: 0.7;
+}
+.iflowDiffViewer .iflowDiffViewer-revision {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.35fr 2.2fr 94px 94px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--cpih-border);
+  min-width: 690px;
+  font-size: 13px;
+}
+.iflowDiffViewer .iflowDiffViewer-revision:last-child {
+  border-bottom: 0;
+}
+.iflowDiffViewer .iflowDiffViewer-revision > span,
+.iflowDiffViewer .iflowDiffViewer-revision > strong {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.iflowDiffViewer .iflowDiffViewer-selected {
+  background: var(--cpih-info-bg);
+}
+.iflowDiffViewer .iflowDiffViewer-legend {
+  position: sticky;
+  top: 0;
+  background: var(--cpih-bg-subtle);
+  font-size: 12px;
+  font-weight: 700;
+}
+.iflowDiffViewer .iflowDiffViewer-legend span:nth-last-child(-n + 2) {
+  text-align: center;
+}
+.iflowDiffViewer .iflowDiffViewer-pick {
+  height: 28px;
+  font-size: 12px;
+  padding: 3px;
+}
+.iflowDiffViewer .iflowDiffViewer-pick[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--cpih-brand);
+  color: var(--cpih-brand-text);
+}
+.iflowDiffViewer .iflowDiffViewer-current {
+  color: var(--cpih-link);
+  margin-left: 7px;
+}
+.iflowDiffViewer .iflowDiffViewer-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.iflowDiffViewer .iflowDiffViewer-detail {
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--cpih-brand);
+  background: var(--cpih-bg-subtle);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.iflowDiffViewer .iflowDiffViewer-detail > div {
+  max-height: 4.5em;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.iflowDiffViewer .iflowDiffViewer-availability {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--cpih-warning-border);
+  background: color-mix(in srgb, var(--cpih-warning-border) 10%, var(--cpih-bg));
+  font-size: 13px;
+}
+
+.iflowDiffViewer .iflowDiffViewer-records {
+  padding: 0 18px 12px;
+}
+.iflowDiffViewer .iflowDiffViewer-result:has(.iflowDiffViewer-records) {
+  flex: none;
+  min-height: auto;
+  max-height: 65vh;
+}
+.iflowDiffViewer .iflowDiffViewer-tools > strong {
+  overflow-wrap: anywhere;
+}
+.iflowDiffViewer .iflowDiffViewer-log {
+  overflow: auto;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  border: 1px solid var(--cpih-border);
+  border-radius: 9px;
+}
+.iflowDiffViewer .iflowDiffViewer-event {
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) 2fr 3fr;
+  gap: 12px;
+  padding: 16px;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+.iflowDiffViewer .iflowDiffViewer-event + .iflowDiffViewer-event {
+  border-top: 1px solid var(--cpih-border);
+}
+.iflowDiffViewer .iflowDiffViewer-event > div {
+  white-space: pre-wrap;
+}
+.iflowDiffViewer .iflowDiffViewer-revision {
+  scroll-margin-top: 42px;
+}
+@media (max-width: 780px) {
+  .iflowDiffViewer .iflowDiffViewer-event {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+
+.iflowDiffViewer .iflowDiffViewer-list {
+  position: relative;
+}
+@media (max-width: 1120px) {
+  .iflowDiffViewer .iflowDiffViewer-quick {
+    display: none;
+  }
+}
+.iflowDiffViewer .iflowDiffViewer-tools input {
+  width: min(240px, 25vw);
+}
+.iflowDiffViewer .iflowDiffViewer-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(200px, 23%, 330px) 1fr;
+}
+.iflowDiffViewer .iflowDiffViewer-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  border-right: 1px solid var(--cpih-border);
+  padding: 7px;
+}
+.iflowDiffViewer .iflowDiffViewer-kicker {
+  padding: 6px 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.iflowDiffViewer .iflowDiffViewer-list .iflowDiffViewer-help {
+  padding: 0 9px;
+}
+.iflowDiffViewer :is(.iflowDiffViewer-file, .iflowDiffViewer-pair) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 5px;
+  width: 100%;
+  height: auto;
+  padding: 10px 8px;
+  color: inherit;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+}
+.iflowDiffViewer :is(.iflowDiffViewer-file, .iflowDiffViewer-pair)[aria-current] {
+  background: var(--cpih-info-bg);
+  border-color: var(--cpih-brand);
+}
+.iflowDiffViewer :is(.iflowDiffViewer-file, .iflowDiffViewer-pair) small {
+  grid-column: 1/-1;
+  font-size: 11px;
+}
+.iflowDiffViewer .iflowDiffViewer-tag {
+  font-size: 11px;
+  color: var(--cpih-text-muted);
+}
+.iflowDiffViewer .iflowDiffViewer-Added {
+  color: color-mix(in srgb, var(--cpih-positive) 66%, var(--cpih-text));
+}
+.iflowDiffViewer .iflowDiffViewer-Deleted {
+  color: color-mix(in srgb, var(--cpih-negative) 60%, var(--cpih-text));
+}
+.iflowDiffViewer .iflowDiffViewer-Modified {
+  color: var(--cpih-link);
+}
+.iflowDiffViewer .iflowDiffViewer-warning {
+  color: color-mix(in srgb, var(--cpih-orange) 55%, var(--cpih-text));
+}
+.iflowDiffViewer .iflowDiffViewer-info .iflowDiffViewer-warning {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.iflowDiffViewer .iflowDiffViewer-title {
+  padding: 8px 12px;
+}
+.iflowDiffViewer .iflowDiffViewer-title strong {
+  font-size: 13px;
+}
+.iflowDiffViewer .iflowDiffViewer-title button,
+.iflowDiffViewer .iflowDiffViewer-paging button {
+  font-size: 12px;
+  height: 27px;
+}
+.iflowDiffViewer .iflowDiffViewer-note {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: var(--cpih-info-bg);
+}
+.iflowDiffViewer .iflowDiffViewer-columns {
+  background: var(--cpih-bg-subtle);
+  border-block: 1px solid var(--cpih-border);
+  font-size: 12px;
+}
+.iflowDiffViewer .iflowDiffViewer-columns strong {
+  padding: 7px 12px;
+}
+.iflowDiffViewer .iflowDiffViewer-code {
+  position: relative;
+  overflow: auto;
+  flex: 1;
+  scrollbar-gutter: stable;
+}
+.iflowDiffViewer .iflowDiffViewer-line {
+  border-bottom: 1px solid color-mix(in srgb, var(--cpih-border) 35%, transparent);
+}
+.iflowDiffViewer .iflowDiffViewer-cell {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  align-items: start;
+  line-height: 1.55;
+}
+.iflowDiffViewer .iflowDiffViewer-cell:nth-child(2),
+.iflowDiffViewer .iflowDiffViewer-columns strong:nth-child(2) {
+  border-left: 1px solid var(--cpih-border);
+}
+.iflowDiffViewer .iflowDiffViewer-cell code,
+.iflowDiffViewer .iflowDiffViewer-cell span {
+  color: inherit;
+  font: 12px/1.6 var(--cpih-mono);
+  padding: 2px 7px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.iflowDiffViewer .iflowDiffViewer-cell span {
+  user-select: none;
+  font-size: 11px;
+  text-align: right;
+  color: var(--cpih-text-muted);
+  background: color-mix(in srgb, var(--cpih-border) 18%, transparent);
+}
+.iflowDiffViewer .iflowDiffViewer-minus {
+  background: color-mix(in srgb, #ef4444 15%, transparent);
+  box-shadow: inset 3px 0 #e04848;
+}
+.iflowDiffViewer .iflowDiffViewer-plus {
+  background: color-mix(in srgb, #22c55e 16%, transparent);
+  box-shadow: inset 3px 0 #21a665;
+}
+.iflowDiffViewer .iflowDiffViewer-minus .iflowDiffViewer-edit {
+  background: #ef444442;
+}
+.iflowDiffViewer .iflowDiffViewer-plus .iflowDiffViewer-edit {
+  background: #22c55e47;
+}
+.iflowDiffViewer .iflowDiffViewer-cell mark {
+  color: #302800;
+  background: #ffe180;
+}
+.iflowDiffViewer .iflowDiffViewer-here {
+  outline: 1px solid var(--cpih-brand);
+  outline-offset: -1px;
+}
+.iflowDiffViewer .iflowDiffViewer-paging {
+  justify-content: center;
+  padding: 5px;
+  border-top: 1px solid var(--cpih-border);
+  font-size: 12px;
+}
+.iflowDiffViewer .iflowDiffViewer-empty {
+  margin: auto;
+  padding: 20px;
+  color: var(--cpih-text-muted);
+}
+@media (max-width: 880px), (max-height: 650px) {
+  .ui.modal.iflowDiffViewer {
+    overflow: auto;
+  }
+  .iflowDiffViewer .iflowDiffViewer-result:not(:empty) {
+    min-height: 350px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-tools {
+    gap: 5px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-sources {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-source {
+    padding-inline: 6px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-body {
+    grid-template-columns: clamp(182px, 22vw, 260px) minmax(0, 1fr);
+  }
+  .iflowDiffViewer .iflowDiffViewer-cell {
+    grid-template-columns: 46px 1fr;
+  }
+  .iflowDiffViewer .iflowDiffViewer-cell span {
+    padding-inline: 2px;
+  }
+  .iflowDiffViewer :is(.iflowDiffViewer-file, .iflowDiffViewer-pair) {
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding: 6px;
+  }
+}
+@media (max-width: 680px) {
+  .iflowDiffViewer.iflowDiffViewer-version-mode .iflowDiffViewer-source {
+    grid-template-columns: 1fr;
+  }
+  .iflowDiffViewer .iflowDiffViewer-history {
+    padding-inline: 8px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-revision {
+    min-width: 0;
+    grid-template-columns: 1fr 78px 70px;
+    gap: 4px;
+    padding: 6px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-revision > span:nth-child(n + 2):nth-child(-n + 4) {
+    display: none;
+  }
+  .iflowDiffViewer .iflowDiffViewer-history-tools button {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-entries {
+    max-height: 180px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-modes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .iflowDiffViewer .iflowDiffViewer-history-tools input {
+    width: 100%;
+  }
+  .iflowDiffViewer .iflowDiffViewer-detail {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-modes {
+    padding: 8px;
+    gap: 4px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-mode {
+    padding: 8px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-mode small {
+    display: none;
+  }
+  .iflowDiffViewer .iflowDiffViewer-bar {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-bar button {
+    padding-inline: 6px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-status {
+    flex-basis: 100%;
+  }
+  .iflowDiffViewer .iflowDiffViewer-tools input {
+    width: 100%;
+  }
+  .iflowDiffViewer .iflowDiffViewer-tools {
+    padding-inline: 8px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-sources {
+    flex-shrink: 0;
+  }
+  .iflowDiffViewer .iflowDiffViewer-result {
+    flex-shrink: 0;
+  }
+  .iflowDiffViewer .iflowDiffViewer-sources {
+    grid-template-columns: 1fr;
+  }
+  .iflowDiffViewer .iflowDiffViewer-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 100px 1fr;
+  }
+  .iflowDiffViewer .iflowDiffViewer-tenant {
+    display: none;
+  }
+  .iflowDiffViewer .header strong {
+    margin-right: auto;
+  }
+  .iflowDiffViewer .iflowDiffViewer-result:not(:empty) {
+    min-height: 540px;
+  }
+  .iflowDiffViewer .iflowDiffViewer-title {
+    flex-wrap: wrap;
+  }
+  .iflowDiffViewer .iflowDiffViewer-title strong {
+    flex-basis: 100%;
+  }
+}
+
+.iflowDiffViewer .iflowDiffViewer-deployment {
+  display:grid;
+  grid-template-columns:1fr 1fr minmax(155px,24%);
+  gap:12px;
+  padding:12px 18px 4px;
+}
+.iflowDiffViewer .iflowDiffViewer-folder summary,
+.iflowDiffViewer .iflowDiffViewer-parameters summary {
+  padding:7px 10px;
+  cursor:pointer;
+  color:var(--cpih-link);
+  font-weight:600;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+.iflowDiffViewer .iflowDiffViewer-folder summary {
+  background: var(--cpih-bg-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  line-height: 1.5;
+  padding-inline: 6px;
+}
+.iflowDiffViewer .iflowDiffViewer-parameters th {
+  background: var(--cpih-bg-subtle);
+  position: sticky;
+  top: 0;
+}
+.iflowDiffViewer .iflowDiffViewer-parameters {
+  flex:none;
+  max-height:28vh;
+  overflow:auto;
+  padding:0 8px;
+  border-top:1px solid var(--cpih-border);
+}
+.iflowDiffViewer .iflowDiffViewer-parameters > button {margin: 6px 10px;}
+.iflowDiffViewer .iflowDiffViewer-parameters table {min-width: 480px; width:100%; border-collapse:collapse; table-layout:fixed;}
+.iflowDiffViewer .iflowDiffViewer-parameters :is(td,th) {text-align:left; padding:6px 10px; font-size:13px; overflow-wrap:anywhere; border-bottom:1px solid var(--cpih-border);}
+.iflowDiffViewer .iflowDiffViewer-parameters p {font-size:12px; padding:0 10px;}
+.iflowDiffViewer .iflowDiffViewer-parameters summary.iflowDiffViewer-mismatch,
+.iflowDiffViewer .iflowDiffViewer-parameters .iflowDiffViewer-paramMismatch {
+  border-left: 3px solid var(--cpih-warning-border);
+  background: color-mix(in srgb, var(--cpih-warning-border) 10%, var(--cpih-bg));
+}
+.iflowDiffViewer .iflowDiffViewer-paramMismatch td:nth-child(n+3) {font-weight:600;}
+.iflowDiffViewer .iflowDiffViewer-paramChange {background:var(--cpih-bg-subtle);border-left:3px solid var(--cpih-brand);}
+@media (max-width:680px) {
+  .iflowDiffViewer .iflowDiffViewer-deployment {grid-template-columns:1fr; gap:6px;}
+}

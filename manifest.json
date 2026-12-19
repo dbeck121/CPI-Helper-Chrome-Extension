@@ -79,6 +79,7 @@
         "/plugins/messageidlogs.js",
         "/plugins/connectivityCredentialsManager.js",
         "/plugins/versionHistory.js",
+        "/plugins/iflowDiffViewer.js",
         "/plugins/zz_developer_tools.js",
         "/plugins/iFlowSearcher.js",
         "/plugins/cpiExplorer.js",
@@ -105,7 +106,8 @@
         "/css/ui.css",
         "/css/contentScript.css",
         "/css/darkoverwrite.css",
-        "/css/plugin.css"
+        "/css/plugin.css",
+        "/plugins/iflowDiffViewer.css"
       ],
       "run_at": "document_idle"
     }
