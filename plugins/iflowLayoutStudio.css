@@ -1,0 +1,255 @@
+/* Only enlarge the shared dialog while it contains the layout preview. */
+#cpiHelper_semanticui_modal.ui.modal:has(.cpiHelper_layoutStudio) {
+  width: min(1440px, 94vw);
+}
+
+#cpih-layout-undo[hidden] {
+  display: none;
+}
+
+.cpiHelper_layoutStudio {
+  --ls-text: var(--sapTextColor, #1d2d3e);
+  --ls-muted: var(--sapContent_LabelColor, #475e75);
+  --ls-border: var(--sapGroup_ContentBorderColor, #c6d3df);
+  --ls-card: var(--sapGroup_ContentBackground, #fff);
+  --ls-back: var(--sapBackgroundColor, #f5f8fb);
+  --ls-accent: var(--sapLinkColor, #0064d9);
+  font:
+    14px/1.45 '72',
+    'Segoe UI',
+    sans-serif;
+  color: var(--ls-text);
+  background: var(--ls-card);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cpiHelper_layoutStudio .ls-controls {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+.cpiHelper_layoutStudio * {
+  box-sizing: border-box;
+}
+.cpiHelper_layoutStudio label,
+.cpiHelper_layoutStudio small {
+  color: var(--ls-muted);
+  font-size: 13px;
+  min-width: 0;
+}
+.cpiHelper_layoutStudio :is(input[type='number'], select, button) {
+  border: 1px solid var(--ls-muted);
+  border-radius: 6px;
+  min-height: 34px;
+  background: var(--ls-card);
+  color: var(--ls-text);
+  padding: 4px 10px;
+  font: inherit;
+}
+.cpiHelper_layoutStudio .ls-unit {
+  margin-inline-start: 5px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.cpiHelper_layoutStudio .ls-controls :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+.cpiHelper_layoutStudio input:invalid {
+  outline: 2px solid #d73939;
+}
+#cpiHelper_semanticui_modal button.cpih-layout-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.cpiHelper_layoutStudio :focus-visible {
+  outline: 2px solid var(--ls-accent);
+  outline-offset: 2px;
+}
+.cpiHelper_layoutStudio :is(.ls-bar, .ls-actions, .ls-bar label) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cpiHelper_layoutStudio .ls-bar strong {
+  margin-right: auto;
+  font-size: 14px;
+}
+.cpiHelper_layoutStudio .ls-bar label {
+  flex-wrap: nowrap;
+}
+.cpiHelper_layoutStudio .ls-preview {
+  overflow: auto;
+  min-width: 0;
+  height: clamp(210px, 90vh - 390px, 760px);
+  border: 1px solid var(--ls-border);
+  border-radius: 8px;
+  background: var(--ls-back);
+}
+.cpiHelper_layoutStudio svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cpiHelper_layoutStudio .ls-detail {
+  min-height: 1.45em;
+  max-height: 2.9em;
+  overflow-wrap: anywhere;
+  overflow: auto;
+}
+.cpiHelper_layoutStudio .ls-shape:hover {
+  stroke-width: 2.6;
+  fill: var(--ls-back);
+}
+.cpiHelper_layoutStudio .ls-flow {
+  fill: none;
+  stroke: var(--ls-muted);
+  stroke-width: 1.6;
+}
+.cpiHelper_layoutStudio .ls-arrow {
+  fill: var(--ls-muted);
+  fill: context-stroke;
+}
+.cpiHelper_layoutStudio .ls-shape {
+  stroke: var(--ls-accent);
+  stroke-width: 1.6;
+  fill: var(--ls-card);
+}
+.cpiHelper_layoutStudio .ls-pool {
+  stroke: var(--ls-border);
+  stroke-width: 1.6;
+  fill: var(--ls-card);
+}
+.cpiHelper_layoutStudio svg text {
+  text-rendering: geometricPrecision;
+  font-family: '72', 'Segoe UI', sans-serif;
+  font-weight: 400;
+  letter-spacing: normal;
+  stroke: none;
+  fill: var(--ls-text);
+  font-size: 12px;
+}
+.cpiHelper_layoutStudio .ls-pool text {
+  font-weight: 600;
+  fill: var(--ls-muted);
+}
+.cpiHelper_layoutStudio .ls-status {
+  border-left: 3px solid var(--ls-accent);
+  padding: 8px 12px;
+  background: var(--ls-back);
+  overflow-wrap: anywhere;
+}
+.cpiHelper_layoutStudio [data-tone='ok'] {
+  border-color: #18864b;
+}
+.cpiHelper_layoutStudio [data-tone='warn'] {
+  border-color: #dc8500;
+}
+.cpiHelper_layoutStudio [data-tone='error'] {
+  border-color: #d23e42;
+}
+.cpiHelper_layoutStudio button {
+  cursor: pointer;
+  color: var(--ls-accent);
+  font-weight: 600;
+  border-color: var(--ls-border);
+}
+.cpiHelper_layoutStudio button:hover:enabled {
+  background: var(--ls-back);
+  border-color: var(--ls-accent);
+}
+.cpiHelper_layoutStudio .ls-edits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.cpiHelper_layoutStudio button.ls-primary:enabled {
+  background: #0064d9;
+  border-color: #0064d9;
+  color: white;
+}
+.cpiHelper_layoutStudio button.ls-primary:enabled:hover {
+  background: #004ca6;
+}
+.cpiHelper_layoutStudio button:disabled {
+  color: var(--ls-muted);
+  opacity: 0.62;
+  cursor: default;
+}
+.cpiHelper_layoutStudio .ls-find {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 285px;
+  max-width: 420px;
+  gap: 4px;
+}
+.cpiHelper_layoutStudio .ls-find input {
+  min-width: 0;
+  flex: 1;
+  height: 34px;
+  padding: 4px 9px;
+  font: inherit;
+  color: var(--ls-text);
+  background: var(--ls-card);
+  border: 1px solid var(--ls-muted);
+  border-radius: 6px;
+}
+.cpiHelper_layoutStudio .ls-find input::placeholder {
+  color: var(--ls-muted);
+  opacity: 1;
+}
+.cpiHelper_layoutStudio .ls-find span {
+  font-size: 12px;
+  color: var(--ls-muted);
+}
+.cpiHelper_layoutStudio .ls-find button {
+  padding: 0 8px;
+  min-width: 30px;
+}
+.cpiHelper_layoutStudio [data-node] {
+  cursor: pointer;
+}
+.cpiHelper_layoutStudio .ls-selected {
+  stroke: var(--ls-accent);
+  stroke-width: 3;
+  fill: color-mix(in srgb, var(--ls-accent) 14%, var(--ls-card));
+}
+.cpiHelper_layoutStudio .ls-related {
+  stroke: var(--ls-accent);
+  stroke-width: 3;
+}
+@media (max-width: 800px) {
+  .cpiHelper_layoutStudio .ls-find {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .cpiHelper_layoutStudio {
+    gap: 8px;
+  }
+  .cpiHelper_layoutStudio .ls-preview {
+    height: clamp(175px, 22vh, 290px);
+  }
+  .cpiHelper_layoutStudio .ls-bar strong {
+    flex-basis: 100%;
+  }
+  .cpiHelper_layoutStudio .ls-bar {
+    justify-content: space-between;
+  }
+  .cpiHelper_layoutStudio .ls-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cpiHelper_layoutStudio .ls-controls label:first-child {
+    grid-column: 1/-1;
+  }
+}

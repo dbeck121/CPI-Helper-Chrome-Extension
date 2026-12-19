@@ -6,7 +6,10 @@
     "test": "node tests/formatter.test.js && node tests/xml-to-xsd.test.js && node tests/inline-trace-custom-step-ids.js && node tests/manifest-matching.test.js && node tests/global-toolbar.test.js && node tests/snippet-clipboard.test.js && node tests/pr-check.test.mjs",
     "e2e:browser": "node tests/e2e/browser.mjs",
     "e2e": "playwright test --config tests/e2e/playwright.config.mjs",
-    "e2e:headed": "playwright test --config tests/e2e/playwright.config.mjs --headed"
+    "e2e:headed": "playwright test --config tests/e2e/playwright.config.mjs --headed",
+    "build:iflow-layout-studio": "node tests/iflow-layout-studio/package.mjs",
+    "test:iflow-layout-studio:single": "node tests/iflow-layout-studio/browser.mjs chrome single && node tests/iflow-layout-studio/browser.mjs msedge single && node tests/iflow-layout-studio/browser.mjs chromium single && node tests/iflow-layout-studio/browser.mjs firefox single",
+    "test:iflow-layout-studio": "node tests/iflow-layout-studio/check.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
