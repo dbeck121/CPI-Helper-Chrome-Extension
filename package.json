@@ -3,6 +3,9 @@
   "private": true,
   "description": "Development tooling only, not part of the extension zip",
   "scripts": {
+    "build:iflow-diff-viewer": "node tests/iflow-diff-viewer/package.mjs",
+    "test:iflow-diff-viewer:live": "node tests/iflow-diff-viewer/live.mjs",
+    "test:iflow-diff-viewer": "node --check plugins/iflowDiffViewer.js && node tests/iflow-diff-viewer/check.mjs",
     "test": "node tests/formatter.test.js && node tests/xml-to-xsd.test.js && node tests/inline-trace-custom-step-ids.js && node tests/manifest-matching.test.js && node tests/global-toolbar.test.js && node tests/snippet-clipboard.test.js && node tests/pr-check.test.mjs",
     "e2e:browser": "node tests/e2e/browser.mjs",
     "e2e": "playwright test --config tests/e2e/playwright.config.mjs",
